@@ -5,8 +5,8 @@ frase: The system that keeps leads from slipping away and shows how much each ca
 status: producao
 statusTexto: In production · closed source
 statusDetalhe: >-
-  CRM, WhatsApp and inventory are in daily use. Finance, the assistant and the market radar are
-  built and tested, and are being rolled out.
+  CRM, WhatsApp, inventory, finance and the assistant are in use at the store. The market radar
+  has been tracking listings since November 2026.
 papel: My own project, from the problem to running it at the store, with the code written with AI
 periodo: Since July 2026
 stack: [TypeScript, Next.js 15, React 19, Tailwind CSS 4, Fastify 5, PostgreSQL 18, Drizzle ORM, Zod 4, Vitest]
@@ -17,7 +17,7 @@ capa:
   imagem: ../../../assets/projetos/rodoviariaos/painel-do-dia.png
   alt: RodoviariaOS daily dashboard with summary, pending items, inventory and the month's finances, in the demo store, with made-up data
 emResumo: >-
-  The system my family's car dealership uses every day so it doesn't lose customers. Since July 2026 it has received about 1,000 leads and logged about 13,000 WhatsApp messages. For each lead, it keeps where they came from, which car they want and when to call again. For each car, it adds up purchase, preparation, taxes and commission and shows the profit. The code was written with AI: I defined the problem, the rules and how each part works, and guided the technical decisions. The CRM, WhatsApp and inventory are in use; finance, the AI assistant and the market radar are built and being rolled out.
+  The system my family's car dealership uses every day so it doesn't lose customers. Since July 2026 it has received about 1,000 leads and logged about 13,000 WhatsApp messages. For each lead, it keeps where they came from, which car they want and when to call again. For each car, it adds up purchase, preparation, taxes and commission and shows the profit. The code was written with AI: I defined the problem, the rules and how each part works, and guided the technical decisions. The CRM, WhatsApp, inventory, finance and the AI assistant are in use at the store.
 resumo:
   problema: >-
     The salesperson got the lead and lost the thread: no way to tell where it came from, which car they wanted, how interested they were or when to call again. And nobody could say how much each car had made.
@@ -256,12 +256,11 @@ numeros:
   - { valor: "36", rotulo: "cars in inventory, tracked by the system" }
   - { valor: "1,400+", rotulo: "automated API tests, running on a real database" }
 numerosFonte: >-
-  Read from the production database on Nov 23, 2026; the messages, on Nov 27, 2026. Leads, messages and inventory come from the modules in use. Finance and the assistant have no real volume yet.
+  Read from the production database on Nov 23, 2026; the messages, on Nov 27, 2026. Leads, messages and inventory come from the database. Finance is also in use (bank statements, cash book and taxes), and the team uses the assistant mostly through WhatsApp.
 proximos:
-  - Put finance and the assistant into daily use at the dealership.
   - Publish the market radar extension and check it against the real listing sites.
   - Send conversions back to Meta to measure ads more accurately.
-  - Get the system ready for other dealerships.
+  - Turn the system into a product for other dealerships, with several stores on the same system.
 seo:
   descricao: >-
     RodoviariaOS case study: the system that follows every lead to the sale and shows the profit of each car at a dealership, built on PostgreSQL and WhatsApp.
