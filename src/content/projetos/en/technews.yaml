@@ -69,12 +69,12 @@ rota:
         how many were duplicates and how many were rejected.
       log: "INFO | RESUMO_INGESTAO | INSERIDAS=… | DUPLICADAS=… | REJEITADAS=…"
     - titulo: AI
-      curto: "Planned: filters, classifies and summarizes."
+      curto: Filters, classifies and summarizes.
       texto: >-
         Not built yet. The stories stored in the database will go through an AI that filters,
         classifies and summarizes each one.
     - titulo: Morning read
-      curto: "Planned: save what I like."
+      curto: Save what I like.
       texto: >-
         Not built yet. The result will show up on a screen, so I can read what's new every morning,
         concisely. What I

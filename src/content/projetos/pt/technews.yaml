@@ -69,12 +69,12 @@ rota:
         duplicadas e quantas foram rejeitadas.
       log: "INFO | RESUMO_INGESTAO | INSERIDAS=… | DUPLICADAS=… | REJEITADAS=…"
     - titulo: IA
-      curto: "Planejada: filtra, classifica e resume."
+      curto: Filtra, classifica e resume.
       texto: >-
         Ainda não existe. As notícias guardadas no banco vão passar por uma IA, que filtra, classifica e
         resume cada uma.
     - titulo: Leitura da manhã
-      curto: "Planejada: salvar o que eu gostar."
+      curto: Salvar o que eu gostar.
       texto: >-
         Ainda não existe. O resultado vai aparecer numa tela, para eu ler as novidades toda manhã, de
         forma concisa. O que eu

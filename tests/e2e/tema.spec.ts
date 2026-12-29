@@ -451,7 +451,7 @@ test('na janela da etapa ativa aparece a execução até ela', async ({ page }) 
   await expect(janela).not.toContainText('RESUMO_INGESTAO');
   // A IA (etapa 5) não tem evento: a linha dela é o comentário com o texto curto.
   await rota.locator('[data-placa-botao]').nth(4).click();
-  await expect(rota.locator('[data-painel]').nth(4).locator('.execucao-linha--atual')).toHaveText('# Planejada: filtra, classifica e resume.');
+  await expect(rota.locator('[data-painel]').nth(4).locator('.execucao-linha--atual')).toHaveText('# Filtra, classifica e resume.');
 });
 
 test('na home só o cartão do TechNews tem a moldura do terminal, com o cursor e "Etapa n" na rota compacta', async ({ page }) => {
