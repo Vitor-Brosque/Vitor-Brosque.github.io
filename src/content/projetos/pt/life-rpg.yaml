@@ -2,8 +2,8 @@ titulo: Life RPG
 ordem: 2
 frase: App em pixel art que transforma rotina e estudo num jogo, feito para ajudar nos dias difíceis.
 status: aberto
-statusTexto: Código aberto (MIT) · em uso no PC
-statusDetalhe: Em uso no PC desde novembro de 2026. Faltam o acesso pelo iPhone, a IA com chave real e a primeira conexão real com o ChatGPT e o Claude.
+statusTexto: Código aberto (MIT) · em uso
+statusDetalhe: Em uso desde novembro de 2026, no PC e no iPhone, com um servidor em casa. Faltam a IA com chave real e a primeira conexão real com o ChatGPT e o Claude.
 papel: Projeto pessoal, do design à infraestrutura, com o código escrito com IA
 periodo: "2026"
 stack: [TypeScript, React 19, Vite, Dexie (IndexedDB), Zustand, Fastify 5, "SQLite (node:sqlite)", Zod 4, ts-fsrs, Vitest]
@@ -18,8 +18,8 @@ capa:
 emResumo: >-
   Comecei o Life RPG para me organizar e ele cresceu: hoje, na terceira versão, junta rotina, estudo e
   hábitos num jogo em pixel art, pensado para os dias difíceis, quando falta energia e não dá para
-  sentir progresso. Uso no PC desde novembro de 2026. Foi feito para funcionar sem internet no celular
-  e sincronizar com o PC quase em tempo real, e para conversar com o ChatGPT e o Claude, que propõem
+  sentir progresso. Uso desde novembro de 2026, no PC e no iPhone. Foi feito para funcionar sem internet
+  no celular e sincronizar com o PC quase em tempo real, e para conversar com o ChatGPT e o Claude, que propõem
   mudanças que eu reviso antes de aplicar. O código é aberto, com testes, e as regras do app foram
   comparadas com uma base de pesquisa de 63 fontes sobre hábitos e aprendizagem.
 resumo:
@@ -39,7 +39,7 @@ problema: |-
 
   Por isso o app virou um jogo. Ele mostra uma missão por vez, com um primeiro passo pequeno, e se adapta ao tipo do dia: normal, baixa energia, recuperação ou livre. O progresso aparece no personagem e no mapa, e nada zera, nada decai e nada fica vermelho: um dia parado não apaga o que já foi feito. Para mim, ficou divertido de usar.
 
-  Uso no PC desde novembro de 2026. O app foi feito para celular e PC desde o começo, por isso precisava funcionar sem internet e manter os dois em sincronia. O celular é o próximo passo.
+  Uso desde novembro de 2026. O app foi feito para celular e PC desde o começo, por isso precisava funcionar sem internet e manter os dois em sincronia. Em dezembro ele foi para um servidor em casa, e as telas principais viraram três: Hoje, Estudo e Progresso.
 rota:
   titulo: A rota de uma mudança
   paradas:
@@ -177,10 +177,10 @@ decisoes:
     deixeiDeLado: Nomes de arquivo por id, em que o mesmo arquivo poderia ser guardado duas vezes e mudar depois do backup.
   - titulo: Seguro mesmo sendo pessoal
     resumo: >-
-      O servidor não é exposto direto na internet. O acesso de fora está planejado por uma rede privada com HTTPS.
+      O servidor não é exposto direto na internet. O acesso de fora é por uma rede privada.
     escolha: >-
       Token comparado em tempo constante e servidor que só aceita conexões da própria máquina. O acesso
-      de fora está planejado pela rede privada do Tailscale, com HTTPS. A chave da IA fica só no
+      de fora é pela rede privada do Tailscale. A chave da IA fica só no
       servidor.
     porque: É um servidor com meus dados pessoais. Nada fica exposto direto na internet.
     deixeiDeLado: Abrir uma porta no roteador, que seria mais simples e muito mais arriscado.
@@ -198,7 +198,7 @@ decisoes:
     deixeiDeLado: Deixar a IA gravar direto no app, mais rápido de fazer e capaz de transformar qualquer erro dela em dado errado.
   - titulo: A IA vê só o que precisa
     resumo: >-
-      O que vai para o assistente é escolhido campo a campo. Diário, sono e nutrição nunca saem do aparelho.
+      O que vai para o assistente é escolhido campo a campo. Diário, sono e nutrição não vão para o assistente.
     escolha: >-
       Uma função pura monta o contexto: entram a estrutura do app e o estudo das disciplinas (caderno,
       apostilas, cards e o texto dos PDFs da aula, entregue por página e com limite de tamanho). Diário,
@@ -218,9 +218,9 @@ decisoes:
     deixeiDeLado: >-
       Dar XP para tudo, que parece motivador e cria incentivo errado. XP, níveis e mapa são assumidos
       como gosto pessoal, não como técnica comprovada.
-hoje: Funciona sem internet, tem cerca de 2.700 testes automáticos rodando no CI do GitHub e está em uso no PC.
+hoje: Funciona sem internet, tem cerca de 2.700 testes automáticos rodando no CI do GitHub e está em uso no PC e no iPhone.
 proximos:
-  - "Ligar o acesso HTTPS pela rede privada e testar no iPhone real: instalação como PWA, notificações, microfone, uso offline e sincronização com o PC."
+  - "Publicar no repositório aberto a versão de dezembro, com três abas: Hoje, Estudo e Progresso."
   - Testar as ajudas de IA com uma chave real.
   - Fazer a primeira conexão real do ChatGPT e do Claude com o app.
 seo:

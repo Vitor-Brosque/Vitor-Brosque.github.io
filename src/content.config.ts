@@ -75,6 +75,18 @@ const projetos = defineCollection({
           .max(6),
       }),
       funcionalidades: z.array(z.object({ titulo: z.string(), texto: z.string(), midia: midia(image) })).default([]),
+      /**
+       * O que mudou no projeto, com o antes e o depois: uma tabela de números medidos e as telas lado a lado.
+       * Quando existe, a página ganha a seção "Antes e depois" entre "O que ele faz" e os detalhes técnicos.
+       */
+      antesDepois: z
+        .object({
+          titulo: z.string(),
+          texto: z.string(),
+          numeros: z.array(z.object({ oQue: z.string(), antes: z.string(), depois: z.string() })).default([]),
+          telas: z.array(z.object({ titulo: z.string(), midia: midia(image) })).min(1),
+        })
+        .optional(),
       arquitetura: z
         .object({ titulo: z.string(), texto: z.string(), nos: z.array(no).min(2), faixas: z.array(faixa).min(1) })
         .refine(

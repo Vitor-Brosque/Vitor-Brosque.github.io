@@ -1,12 +1,12 @@
 titulo: RodoviariaOS
 ordem: 1
 destaque: true
-frase: O sistema que não deixa lead se perder e mostra quanto cada carro deu de lucro, na revenda da minha família.
+frase: O sistema que não deixa lead se perder na revenda da minha família, e que calcula quanto cada carro deu de lucro.
 status: producao
 statusTexto: Em produção · código fechado
 statusDetalhe: >-
-  CRM, WhatsApp, estoque, financeiro e assistente em uso na loja. Radar de mercado
-  acompanhando anúncios desde novembro de 2026.
+  CRM, WhatsApp e estoque em uso na loja. Vendas, financeiro e assistente prontos e entrando
+  na rotina. Radar de mercado acompanhando anúncios desde novembro de 2026.
 papel: Projeto meu, do problema à operação na loja, com o código escrito com IA
 periodo: Desde julho de 2026
 stack: [TypeScript, Next.js 15, React 19, Tailwind CSS 4, Fastify 5, PostgreSQL 18, Drizzle ORM, Zod 4, Vitest]
@@ -17,7 +17,7 @@ capa:
   imagem: ../../../assets/projetos/rodoviariaos/painel-do-dia.png
   alt: Painel do dia do RodoviariaOS com resumo, pendências, estoque e financeiro do mês, na loja de demonstração, com dados inventados
 emResumo: >-
-  Sistema que a revenda da minha família usa todos os dias para não perder cliente. Desde julho de 2026 ele recebeu cerca de 1.000 leads e registrou cerca de 13 mil mensagens de WhatsApp. Para cada lead, guarda de onde ele veio, qual carro quer e quando chamar de novo. Para cada carro, soma compra, preparação, impostos e comissão e mostra o lucro. O código foi escrito com IA: eu defini o problema, as regras e como cada parte funciona, e orientei as decisões técnicas. O CRM, o WhatsApp, o estoque, o financeiro e o assistente com IA estão em uso na loja.
+  Sistema que a revenda da minha família usa todos os dias para não perder cliente. Desde julho de 2026 ele recebeu cerca de 1.000 leads e registrou cerca de 13 mil mensagens de WhatsApp. Para cada lead, guarda de onde ele veio, qual carro quer e quando chamar de novo. Para cada carro, soma compra, preparação, impostos e comissão e mostra o lucro. O código foi escrito com IA: eu defini o problema, as regras e como cada parte funciona, e orientei as decisões técnicas. O CRM, o WhatsApp e o estoque estão em uso na loja. Vendas, financeiro e o assistente com IA estão prontos e entrando na rotina.
 resumo:
   problema: >-
     O vendedor recebia o lead e perdia o fio: não sabia de onde ele veio, qual carro queria, quão interessado estava nem quando chamar de novo. E ninguém sabia dizer quanto cada carro tinha dado de lucro.
@@ -55,7 +55,7 @@ rota:
     - titulo: Quem chamar agora
       curto: Uma fila só, por próxima ação.
       texto: >-
-        Cada lead cai numa fila só, nesta ordem: Responder, Primeiro contato, Tentativas e Negociação. Quem espera há mais tempo vem primeiro, e o placar do dia mostra quanto tempo a loja levou para responder.
+        Cada lead cai numa fila só, nesta ordem: Responder, Primeiro contato, Tentativas e Negociação. Os leads mais quentes vêm primeiro, e o placar do dia mostra quanto tempo a loja levou para responder.
       midia:
         imagem: ../../../assets/projetos/rodoviariaos/filas.png
         alt: Filas do CRM por próxima ação, com o placar do dia e o tempo de espera de cada lead, com dados inventados
@@ -146,6 +146,92 @@ funcionalidades:
       imagem: ../../../assets/projetos/rodoviariaos/ocultar-valores.png
       proporcao: 4/5
       alt: Botão Ocultar valores trocando os valores da tela por pontos
+antesDepois:
+  titulo: Antes e depois
+  texto: >-
+    As mudanças principais têm o antes e o depois registrados, com tela ou número. As telas são de uma loja de demonstração, com dados inventados. Os números da tabela foram medidos no sistema real e no ambiente de testes.
+  numeros:
+    - { oQue: "Carregar a lista completa de clientes", antes: "6,6 s", depois: "0,25 s" }
+    - { oQue: "Placar do dia", antes: "3,4 s", depois: "0,14 s" }
+    - { oQue: "Itens no menu", antes: "28", depois: "18" }
+    - { oQue: "Banco de testes", antes: "4.202 MB", depois: "35 MB" }
+    - { oQue: "Rodada de testes do servidor", antes: "19 min 39 s", depois: "15 min 11 s" }
+  telas:
+    - titulo: "Menu em 5 áreas · out. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/01-menu.png
+        moldura: nenhuma
+        alt: "Antes, um menu lateral comprido de links; depois, cinco áreas: Hoje, Vendas, Estoque, Financeiro e Marketing, na loja de demonstração"
+    - titulo: "Financeiro do dia · out. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/02-financeiro-dia.png
+        moldura: nenhuma
+        alt: "Antes, a tela do financeiro com abas e filtros; depois, o que está atrasado e o que vence em 7 dias, com Receber e Pagar na linha, na loja de demonstração"
+    - titulo: "Negociação em 4 etapas · out. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/03-negociacao.png
+        moldura: nenhuma
+        alt: "Antes, um formulário único de negociação; depois, quatro etapas: Carro, Pagamento, Proposta e Fechamento, na loja de demonstração"
+    - titulo: "Fila pela próxima ação · nov. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/04-crm-filas.png
+        moldura: nenhuma
+        alt: "Antes, uma fila com centenas de clientes marcados como ativos; depois, filas curtas pela próxima ação, com um placar do dia, na loja de demonstração"
+    - titulo: "Funil desenhado · nov. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/05-funil.png
+        moldura: nenhuma
+        alt: "Antes, seis cartões de números; depois, um funil desenhado, uma faixa por etapa, com a maior perda em vermelho, na loja de demonstração"
+    - titulo: "Estoque ganhou a visão em cartões · nov. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/06-estoque.png
+        moldura: nenhuma
+        alt: "Antes, o estoque em tabela; depois, a visão em cartões, com foto, placa, dias no pátio e interessados, na loja de demonstração"
+    - titulo: "Ficha do carro · nov. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/07-ficha-carro.png
+        moldura: nenhuma
+        alt: "Antes, a ficha do carro com cabeçalho de texto; depois, com foto, placa e os dados com ícone, na loja de demonstração"
+    - titulo: "Financeiro pelos bancos · nov. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/08-financeiro-leigo.png
+        moldura: nenhuma
+        alt: "Antes, o financeiro abrindo com números e subabas; depois, abrindo pelas contas de banco e dizendo por onde começar, na loja de demonstração"
+    - titulo: "Agenda com calendário · nov. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/09-agenda.png
+        moldura: nenhuma
+        alt: "Antes, uma lista de tarefas; depois, um calendário com visitas, entregas e contas, na loja de demonstração"
+    - titulo: "Interessados na ficha do carro · dez. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/10-leads-do-carro.png
+        moldura: nenhuma
+        alt: "Antes, a ficha do carro sem os interessados no resumo; depois, com quem quer aquele carro, o motivo e o link da conversa, na loja de demonstração"
+    - titulo: "Campanha ligada e campanha rodando · dez. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/11-campanhas.png
+        moldura: nenhuma
+        alt: "Antes, quatro campanhas marcadas como no ar; depois, duas rodando e duas ligadas sem gastar, na loja de demonstração"
+    - titulo: "Tela inicial com uma pergunta · dez. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/12-home-dono.png
+        moldura: nenhuma
+        alt: "Antes, a tela inicial com um painel cheio de números; depois, a pergunta 'O que você quer ver agora?' com sete opções, na loja de demonstração"
+    - titulo: "Financeiro com uma pergunta · dez. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/13-financeiro-escolha.png
+        moldura: nenhuma
+        alt: "Antes, o financeiro abrindo com tudo junto; depois, uma tela que pergunta o que a pessoa quer fazer, na loja de demonstração"
+    - titulo: "Clientes primeiro, indicadores depois · dez. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/14-leads-lista.png
+        moldura: nenhuma
+        alt: "Antes, os indicadores no topo da tela de leads; depois, os clientes no topo e os indicadores embaixo, na loja de demonstração"
+    - titulo: "Resultado do mês sem o bloco amarelo · dez. de 2026"
+      midia:
+        imagem: ../../../assets/projetos/rodoviariaos/antes-depois/15-dre.png
+        moldura: nenhuma
+        alt: "Antes, um bloco amarelo grande de aviso no resultado do mês; depois, uma linha, com o detalhe ao clicar, na loja de demonstração"
 arquitetura:
   titulo: Arquitetura
   texto: >-
@@ -251,20 +337,21 @@ decisoes:
     deixeiDeLado: >-
       Processar direto na requisição do webhook, que é mais rápido de fazer, mas perde o evento se
       algo falhar no meio.
-  - titulo: IA que classifica, não que age
+  - titulo: Assistente que consulta e propõe, não que grava
     resumo: >-
-      A IA só entende o pedido. Quem executa é código comum, com as permissões de quem pediu, e nada é gravado sem um "confirmo".
+      O assistente responde consultando o sistema com as permissões de quem perguntou. Quem grava é código comum, e nada do que ele propõe é gravado sem um "confirmo".
     escolha: >-
-      Regras reconhecem a maioria dos comandos. Quando nenhuma reconhece, a IA só escolhe uma
-      intenção numa lista fechada de 26, por tool calling com a saída validada pelo Zod. Quem executa
-      é código determinístico, com as permissões de quem pediu.
+      O assistente recebe ferramentas só de leitura (estoque, vendas, leads, despesas, campanhas e
+      resultado do mês), que valem com as permissões de quem perguntou. Para mudar algo, ele confere
+      e propõe. O sistema refaz a conferência no banco, mostra o resumo e só grava com um "confirmo"
+      escrito, pela mesma rota e com as mesmas permissões da tela.
     porque: >-
-      A IA nunca vê os dados da loja e nunca decide permissão. Toda escrita vira uma proposta que só
-      executa com "confirmo", e esse "confirmo" é reconhecido por regra. O assistente funciona até sem
-      chave de IA, e cada loja tem um teto mensal de gasto.
+      O assistente nunca decide permissão e não recebe telefone nem CPF: quando alguém pede um
+      contato, ele devolve o link da ficha. Cada sócio só recebe custo e margem do que é dele. A
+      confirmação precisa ser escrita, e por áudio não vale.
     deixeiDeLado: >-
-      Um agente livre com acesso ao banco, que entenderia mais pedidos, mas seria imprevisível, caro
-      e difícil de proteger contra injeção de prompt.
+      Deixar a IA gravar direto no banco, que resolveria mais pedidos de uma vez, mas seria
+      imprevisível e difícil de proteger contra injeção de prompt.
   - titulo: Extrato com "prova real"
     resumo: >-
       Ao importar um extrato, a soma dos lançamentos precisa bater com o saldo que o banco imprimiu. Se não bater, o arquivo é recusado.
@@ -304,10 +391,10 @@ decisoes:
 numeros:
   - { valor: "~1.000", rotulo: "leads recebidos desde julho de 2026" }
   - { valor: "~13 mil", rotulo: "mensagens de WhatsApp registradas desde o fim de julho de 2026" }
-  - { valor: "36", rotulo: "carros no estoque, acompanhados pelo sistema" }
-  - { valor: "1.400+", rotulo: "testes automáticos da API, rodando num banco de dados de verdade" }
+  - { valor: "0,25 s", rotulo: "para carregar a lista completa de clientes, que levava 6,6 s" }
+  - { valor: "2.000+", rotulo: "testes automáticos; os da API rodam num banco de dados de verdade" }
 numerosFonte: >-
-  Lidos no banco de produção em 23/11/2026; as mensagens, em 27/11/2026. Leads, mensagens e estoque vêm do banco. O financeiro também está em uso (extratos, livro caixa e impostos), e o assistente é usado pela equipe principalmente pelo WhatsApp.
+  Leads lidos no banco de produção em 23/11/2026; as mensagens, em 27/11/2026. O tempo da lista foi medido na API em 17/12/2026, e os testes foram contados em 18 e 21/12/2026.
 proximos:
   - Publicar a extensão do radar de mercado e conferir com os portais reais.
   - Enviar as conversões de volta para a Meta, para medir melhor os anúncios.

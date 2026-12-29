@@ -122,8 +122,8 @@ for (const modo of ['reduce', 'no-preference'] as const) {
 
 // Estágios do projeto (tema rpg): os cinco estágios de território, Hoje sob a Vila e o que falta sob o Castelo.
 const estagios = [
-  { caminho: '/projetos/life-rpg/', nomes: ['Ruínas', 'Acampamento', 'Aldeia', 'Vila', 'Castelo'], hoje: 'Hoje', frase: 'Funciona sem internet, tem cerca de 2.700 testes automáticos rodando no CI do GitHub e está em uso no PC.', falta: 'Falta para o castelo', proximo: /testar no iPhone real/ },
-  { caminho: '/en/projects/life-rpg/', nomes: ['Ruins', 'Camp', 'Village', 'Town', 'Castle'], hoje: 'Today', frase: 'It works offline, has about 2,700 automated tests running in GitHub\'s CI and is in use on the PC.', falta: 'Left before the castle', proximo: /test on a real iPhone/ },
+  { caminho: '/projetos/life-rpg/', nomes: ['Ruínas', 'Acampamento', 'Aldeia', 'Vila', 'Castelo'], hoje: 'Hoje', frase: 'Funciona sem internet, tem cerca de 2.700 testes automáticos rodando no CI do GitHub e está em uso no PC e no iPhone.', falta: 'Falta para o castelo', proximo: /Publicar no repositório aberto/ },
+  { caminho: '/en/projects/life-rpg/', nomes: ['Ruins', 'Camp', 'Village', 'Town', 'Castle'], hoje: 'Today', frase: 'It works offline, has about 2,700 automated tests running in GitHub\'s CI and is in use on the PC and the iPhone.', falta: 'Left before the castle', proximo: /Publish the December version/ },
 ] as const;
 for (const js of [true, false]) {
   test.describe(js ? 'com JavaScript' : 'sem JavaScript', () => {
@@ -451,7 +451,7 @@ test('na janela da etapa ativa aparece a execução até ela', async ({ page }) 
   await expect(janela).not.toContainText('RESUMO_INGESTAO');
   // A IA (etapa 5) não tem evento: a linha dela é o comentário com o texto curto.
   await rota.locator('[data-placa-botao]').nth(4).click();
-  await expect(rota.locator('[data-painel]').nth(4).locator('.execucao-linha--atual')).toHaveText('# Filtra, classifica e resume.');
+  await expect(rota.locator('[data-painel]').nth(4).locator('.execucao-linha--atual')).toHaveText('# Planejada: filtra, classifica e resume.');
 });
 
 test('na home só o cartão do TechNews tem a moldura do terminal, com o cursor e "Etapa n" na rota compacta', async ({ page }) => {

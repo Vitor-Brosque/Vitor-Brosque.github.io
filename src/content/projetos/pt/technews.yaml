@@ -21,7 +21,8 @@ emResumo: >-
   Tem portal e notícia demais, e eu me perdia nas novidades de tecnologia. O TechNews foi desenhado
   para resolver isso: reúne as notícias dos temas que eu acompanho, passa por uma IA que filtra,
   classifica e resume, e me entrega tudo numa tela para ler toda manhã. O que eu gostar, eu salvo. O
-  resto sai sozinho depois de um prazo.
+  resto sai sozinho depois de um prazo. Hoje existe a primeira parte: a coleta no Hacker News, a
+  extração do texto e a gravação no PostgreSQL.
 resumo:
   problema: >-
     Tem portal e notícia demais. Eu me perdia nas novidades de tecnologia e queria ler só o que
@@ -44,14 +45,15 @@ rota:
     - titulo: Fontes
       curto: Portais e APIs dos temas que eu acompanho.
       texto: >-
-        As notícias vêm de portais e APIs de tecnologia, sempre dos temas que eu acompanho. Cada fonte
-        tem o seu coletor, e um fallback assume quando uma fonte falha.
+        As notícias vêm de portais e APIs de tecnologia, sempre dos temas que eu acompanho. Hoje a fonte
+        é o Hacker News. As próximas vão ter cada uma o seu coletor.
     - titulo: Coleta
       curto: Notícias do dia anterior.
       texto: >-
         Cada coletor busca as notícias do dia anterior, no fuso de São Paulo. O do Hacker News consulta
         a API de busca sobre 10 temas em 4 áreas: linguagens, IA, dados e DevOps. O que vem sem título
-        ou sem URL, ou repetido entre temas, é descartado e registrado no log.
+        ou sem URL é descartado e registrado no log. A retirada das repetidas entre temas já está
+        escrita e ainda não entrou na versão principal.
       log: "WARNING | SEM_URL_OU_TITULO | ID = 46012907"
     - titulo: Extração
       curto: Texto da página original.
@@ -67,14 +69,16 @@ rota:
         duplicadas e quantas foram rejeitadas.
       log: "INFO | RESUMO_INGESTAO | INSERIDAS=… | DUPLICADAS=… | REJEITADAS=…"
     - titulo: IA
-      curto: Filtra, classifica e resume.
+      curto: "Planejada: filtra, classifica e resume."
       texto: >-
-        As notícias guardadas no banco passam por uma IA, que filtra, classifica e resume cada uma.
+        Ainda não existe. As notícias guardadas no banco vão passar por uma IA, que filtra, classifica e
+        resume cada uma.
     - titulo: Leitura da manhã
-      curto: Salvar o que eu gostar.
+      curto: "Planejada: salvar o que eu gostar."
       texto: >-
-        O resultado aparece numa tela, para eu ler as novidades toda manhã, de forma concisa. O que eu
-        gostar, eu salvo. O que eu não salvar tem prazo para ser apagado quando chegam as novas.
+        Ainda não existe. O resultado vai aparecer numa tela, para eu ler as novidades toda manhã, de
+        forma concisa. O que eu
+        gostar, vou salvar. O que eu não salvar vai ter prazo para ser apagado quando chegarem as novas.
 decisoes:
   - titulo: Idempotência no banco
     resumo: >-

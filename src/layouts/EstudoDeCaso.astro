@@ -112,6 +112,33 @@ const jsonLd = {
       </section>
     )}
 
+    {d.antesDepois && (
+      <section class="secao wrap" aria-labelledby="antes-depois">
+        <h2 id="antes-depois" class="revelar">{d.antesDepois.titulo}</h2>
+        <div class="texto caso-texto revelar">{paragrafos(d.antesDepois.texto).map((p) => <p set:html={textoRico(p)} />)}</div>
+        {d.antesDepois.numeros.length > 0 && (
+          <div class="antes-depois-rolagem revelar">
+            <table class="antes-depois-numeros">
+              <thead>
+                <tr><th scope="col">{t(idioma, 'caso.oQueMudou')}</th><th scope="col">{t(idioma, 'caso.antes')}</th><th scope="col">{t(idioma, 'caso.depois')}</th></tr>
+              </thead>
+              <tbody>
+                {d.antesDepois.numeros.map((n) => <tr><th scope="row">{n.oQue}</th><td>{n.antes}</td><td class="antes-depois-novo">{n.depois}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <ul class="antes-depois-telas">
+          {d.antesDepois.telas.map((tela) => (
+            <li class="revelar">
+              <MolduraMidia midia={tela.midia} idioma={idioma} sizes="(min-width: 900px) 50vw, 92vw" />
+              <h3>{tela.titulo}</h3>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <section class="secao wrap" aria-labelledby="detalhes">
       <h2 id="detalhes" class="revelar">{t(idioma, 'caso.detalhes')}</h2>
       <p class="secao-intro revelar">{t(idioma, 'caso.detalhesIntro')}</p>
@@ -193,6 +220,16 @@ const jsonLd = {
   .funcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 22px; margin: 26px 0 0; padding: 0; list-style: none; }
   .funcs h3 { margin-top: 14px; font-size: 1.15rem; }
   .funcs p { margin-top: 6px; color: var(--ink-2); font-size: 0.95rem; }
+  /* Antes e depois: a tabela dos números medidos e, embaixo, as telas lado a lado (cada imagem já traz as duas). */
+  .antes-depois-rolagem { margin-top: 22px; max-width: 640px; overflow-x: auto; }
+  .antes-depois-numeros { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .antes-depois-numeros th, .antes-depois-numeros td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+  .antes-depois-numeros thead th { color: var(--mute); font-size: 0.85rem; font-weight: 600; }
+  .antes-depois-numeros tbody th { font-weight: 400; color: var(--ink); }
+  .antes-depois-numeros td, .antes-depois-numeros thead th:nth-child(n + 2) { text-align: right; white-space: nowrap; color: var(--ink-2); }
+  .antes-depois-numeros td.antes-depois-novo { color: var(--signal); font-weight: 700; }
+  .antes-depois-telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px 22px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .antes-depois-telas h3 { margin-top: 10px; font-size: 1rem; font-weight: 600; color: var(--ink-2); }
   .arquitetura { margin-top: 26px; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--raio); }
   .arquitetura-corpo { padding: 4px clamp(12px, 3vw, 24px) clamp(16px, 3vw, 24px); }
   .decisoes-titulo { margin-top: clamp(32px, 5vw, 48px); font-size: 1.25rem; }
